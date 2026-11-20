@@ -1,4 +1,4 @@
-# Combo Master Grook — v4.54
+# Combo Master Grook — v4.55
 # Dixon-Coles + walk-forward + calibrazione + confronto quote
 # ClubElo offline (data/clubelo.csv) + Understat xG offline
 
@@ -24,7 +24,7 @@ st.set_page_config(
     page_title="Combo Master Grook",
     layout="wide",
     page_icon="⚽",
-    initial_sidebar_state="collapsed",  # su iPhone parte dal contenuto; apri ☰ per chiavi
+    initial_sidebar_state="expanded",  # chiavi API visibili a sinistra
 
 )
 
@@ -160,7 +160,7 @@ st.markdown(
                 text-align: center; margin-bottom: 18px;
                 box-shadow: 0 20px 25px -5px rgba(0,0,0,0.4);">
         <h1 style="color:#f8fafc; font-weight:800; font-size:1.95rem; margin:0; letter-spacing:-0.5px;">
-            ⚽ COMBO MASTER GROOK <span style="font-size:0.85rem; color:#818cf8; font-weight:600;">v4.54</span>
+            ⚽ COMBO MASTER GROOK <span style="font-size:0.85rem; color:#818cf8; font-weight:600;">v4.55</span>
         </h1>
         <p style="color:#94a3b8; font-size:0.92rem; margin-top:6px;">
             Dixon-Coles · walk-forward · calibrazione · confronto quote reali
@@ -3300,6 +3300,15 @@ st.sidebar.caption(
 )
 if _b_odds.get("last_err"):
     st.sidebar.caption(f"Ultimo Odds API: {_b_odds['last_err']}")
+
+# Avviso in pagina se mancano chiavi quote (sidebar chiusa o vuota)
+if not (chiave_af or "").strip() and not (chiave_odds or "").strip():
+    st.warning(
+        "⚠️ **Nessuna chiave quote** (API-Football / The Odds API). "
+        "Apri la **barra laterale a sinistra** (☰) e inserisci almeno una chiave, "
+        "altrimenti le Schede restano **solo modello** senza ancoraggio al book."
+    )
+
 st.sidebar.info(
     "📱 **iPhone:** tocca ☰ / freccia in alto a **sinistra** per lega e chiavi API. "
     "Aggiungi a Home (Safari → Condividi → Aggiungi a Home) per usarla come app. "
